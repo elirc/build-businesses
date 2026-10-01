@@ -1,3 +1,5 @@
+> **Historical curriculum:** This file describes the earlier LocalOps implementation. Its source anchors and unimplemented-feature statements are preserved for comparison. Use the [current learning course](../../../astraupskill/README.md) for storage, CRUD workflows, tests and setup.
+
 # Writing Tests Here
 
 No test runner is installed yet. A pragmatic path would be Vitest plus React Testing Library.

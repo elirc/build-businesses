@@ -1,3 +1,5 @@
+> **Historical curriculum:** This file describes the earlier LocalOps implementation. Its source anchors and unimplemented-feature statements are preserved for comparison. Use the [current learning course](../../../astraupskill/README.md) for storage, CRUD workflows, tests and setup.
+
 # Verification Log
 
 Date: 2026-05-23

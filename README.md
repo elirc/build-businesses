@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocalOps Ledger
 
-## Getting Started
+A local operating-records app built with Next.js, React and TypeScript. Track people, money, stock, assets, daily logs, reminders and budgets. This learning edition adds strict validation, transactional IndexedDB storage, guarded CRUD, actual payments, stock history and reviewed migration.
 
-First, run the development server:
+## Start locally
 
-```bash
+Use Node 22.16 or later in the Node 22 release line, and npm. From this folder:
+
+```powershell
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:5183. Choose an empty workspace or review a fictional practice template. No account, secret, hosted database or external business service is required. Browser data belongs to this exact origin and profile: localhost and 127.0.0.1 are different origins. Keep the same address when returning to your records.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The production build uses local system fonts and webpack. Stop the development server before starting production on the same port. Dependencies are pinned and the lockfile is included.
 
-## Learn More
+## Learn from the implementation
 
-To learn more about Next.js, take a look at the following resources:
+Start with [the current nine-chapter course](astraupskill/README.md). It includes worked changes, exact money and quantity examples, migration exercises, transaction failure tests, and review rubrics. The [verification record](astraupskill/VERIFICATION.md) distinguishes tested behavior from practical limits.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The earlier [documentation curriculum](docs/upskill/README.md) is preserved as historical material. Its old line numbers, localStorage flows and statements about missing tests describe the original implementation. The [original UI source snapshot](docs/original/LocalOperationsApp.tsx.txt) supports before/after code review.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data and recovery
 
-## Deploy on Vercel
+Export a workspace backup regularly. Browser storage can be cleared or evicted; this app does not synchronize devices. IndexedDB writes acknowledge success only after transaction completion. A stale tab must refresh and explicitly review its draft before saving again.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Supported schema 2 imports are reviewed before migration. Earlier localStorage text remains untouched. Partial-payment labels require actual paid amounts because the old app never stored them. Unsupported, corrupt or inconsistent data is rejected without resetting it. Download the original text for review.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Workspace replacement retains the prior workspace in a recovery store, up to 20 snapshots. Export those snapshots from Backups. Their raw fields contain individual workspace JSON; extract one into a separate JSON file and review it through import. Draft exports are for manual review and are not workspace backups.
+
+The app supports USD, PHP, EUR and GBP with two decimal currency precision, and stock quantities with three decimal places. It is a single-browser learning application, with no authentication, shared server, bank integration, statutory accounting, tax calculation or public deployment certification.

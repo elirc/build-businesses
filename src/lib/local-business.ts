@@ -1,4 +1,7 @@
-export type BusinessMode = "simple_local" | "growing_local" | "small_enterprise";
+export type BusinessMode =
+  | "simple_local"
+  | "growing_local"
+  | "small_enterprise";
 
 export type OperationType =
   | "pig_raising"
@@ -11,7 +14,12 @@ export type TransactionType = "income" | "expense";
 export type PaymentStatus = "paid" | "owed" | "partial";
 export type AssetStatus = "active" | "needs_attention" | "resting" | "sold";
 export type ReminderStatus = "open" | "done";
-export type ContactRole = "customer" | "supplier" | "helper" | "lender" | "other";
+export type ContactRole =
+  | "customer"
+  | "supplier"
+  | "helper"
+  | "lender"
+  | "other";
 export type BudgetType = "income" | "expense";
 
 export const LEDGER_SCHEMA_VERSION = 2;
@@ -165,11 +173,14 @@ export type OperationTemplate = {
   closingChecklist: string[];
 };
 
-export const todayIso = () => new Date().toISOString().slice(0, 10);
+export const todayIso = () => {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
 
 const addDays = (days: number) => {
-  const date = new Date();
-  date.setDate(date.getDate() + days);
+  const date = new Date(`${todayIso()}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 };
 
@@ -180,10 +191,23 @@ export const operationTemplates: OperationTemplate[] = [
     shortLabel: "Pigs",
     description: "A few animals, feed, medicine, sale weights, and daily care.",
     starterProfileName: "Community Pig Pen",
-    logCategories: ["Feeding", "Cleaning", "Health check", "Weight note", "Sale prep"],
+    logCategories: [
+      "Feeding",
+      "Cleaning",
+      "Health check",
+      "Weight note",
+      "Sale prep",
+    ],
     transactionCategories: {
       income: ["Pig sale", "Manure sale", "Deposit", "Other income"],
-      expense: ["Feed", "Medicine", "Transport", "Water", "Shelter repair", "Other expense"],
+      expense: [
+        "Feed",
+        "Medicine",
+        "Transport",
+        "Water",
+        "Shelter repair",
+        "Other expense",
+      ],
     },
     inventory: [
       {
@@ -300,12 +324,32 @@ export const operationTemplates: OperationTemplate[] = [
     id: "rice_mill",
     label: "Rice Mill",
     shortLabel: "Mill",
-    description: "Small milling jobs, fuel, sacks, maintenance, and fees collected.",
+    description:
+      "Small milling jobs, fuel, sacks, maintenance, and fees collected.",
     starterProfileName: "Village Rice Mill",
-    logCategories: ["Milling job", "Fuel use", "Cleaning", "Maintenance", "Customer pickup"],
+    logCategories: [
+      "Milling job",
+      "Fuel use",
+      "Cleaning",
+      "Maintenance",
+      "Customer pickup",
+    ],
     transactionCategories: {
-      income: ["Milling fee", "Bran sale", "Husk sale", "Deposit", "Other income"],
-      expense: ["Fuel", "Machine oil", "Spare part", "Sacks", "Repair labor", "Other expense"],
+      income: [
+        "Milling fee",
+        "Bran sale",
+        "Husk sale",
+        "Deposit",
+        "Other income",
+      ],
+      expense: [
+        "Fuel",
+        "Machine oil",
+        "Spare part",
+        "Sacks",
+        "Repair labor",
+        "Other expense",
+      ],
     },
     inventory: [
       {
@@ -422,12 +466,26 @@ export const operationTemplates: OperationTemplate[] = [
     id: "crop_farming",
     label: "Crop Farming",
     shortLabel: "Crops",
-    description: "Seeds, fertilizer, water, harvests, field work, and market sales.",
+    description:
+      "Seeds, fertilizer, water, harvests, field work, and market sales.",
     starterProfileName: "Small Field Operation",
-    logCategories: ["Planting", "Watering", "Weeding", "Harvest", "Market trip"],
+    logCategories: [
+      "Planting",
+      "Watering",
+      "Weeding",
+      "Harvest",
+      "Market trip",
+    ],
     transactionCategories: {
       income: ["Crop sale", "Advance payment", "Seedling sale", "Other income"],
-      expense: ["Seed", "Fertilizer", "Water", "Transport", "Labor help", "Other expense"],
+      expense: [
+        "Seed",
+        "Fertilizer",
+        "Water",
+        "Transport",
+        "Labor help",
+        "Other expense",
+      ],
     },
     inventory: [
       {
@@ -537,12 +595,26 @@ export const operationTemplates: OperationTemplate[] = [
     id: "food_stand",
     label: "Food Stand",
     shortLabel: "Stand",
-    description: "Ingredients, daily sales, fuel, packaging, and prepared stock.",
+    description:
+      "Ingredients, daily sales, fuel, packaging, and prepared stock.",
     starterProfileName: "Roadside Food Stand",
-    logCategories: ["Prep", "Cooking", "Stock count", "Market buy", "Closing count"],
+    logCategories: [
+      "Prep",
+      "Cooking",
+      "Stock count",
+      "Market buy",
+      "Closing count",
+    ],
     transactionCategories: {
       income: ["Food sale", "Drink sale", "Catering order", "Other income"],
-      expense: ["Ingredients", "Cooking fuel", "Packaging", "Transport", "Market fee", "Other expense"],
+      expense: [
+        "Ingredients",
+        "Cooking fuel",
+        "Packaging",
+        "Transport",
+        "Market fee",
+        "Other expense",
+      ],
     },
     inventory: [
       {
@@ -654,10 +726,22 @@ export const operationTemplates: OperationTemplate[] = [
     shortLabel: "Custom",
     description: "A plain ledger for any small local operation.",
     starterProfileName: "Local Operation",
-    logCategories: ["Work done", "Stock count", "Maintenance", "Customer note", "Other"],
+    logCategories: [
+      "Work done",
+      "Stock count",
+      "Maintenance",
+      "Customer note",
+      "Other",
+    ],
     transactionCategories: {
       income: ["Sale", "Service fee", "Deposit", "Other income"],
-      expense: ["Stock purchase", "Transport", "Repair", "Fuel", "Other expense"],
+      expense: [
+        "Stock purchase",
+        "Transport",
+        "Repair",
+        "Fuel",
+        "Other expense",
+      ],
     },
     inventory: [
       {
@@ -708,11 +792,7 @@ export const operationTemplates: OperationTemplate[] = [
         notes: "Starter budget to adjust.",
       },
     ],
-    closingChecklist: [
-      "Cash counted",
-      "Stock checked",
-      "Work note added",
-    ],
+    closingChecklist: ["Cash counted", "Stock checked", "Work note added"],
   },
 ];
 

@@ -1,3 +1,5 @@
+> **Historical curriculum:** This file describes the earlier LocalOps implementation. Its source anchors and unimplemented-feature statements are preserved for comparison. Use the [current learning course](../../astraupskill/README.md) for storage, CRUD workflows, tests and setup.
+
 # Junior SWE Onboarding Guide
 
 This guide gets a junior engineer productive in this codebase without asking them to absorb the full upskill curriculum on day one. It is written for someone who knows basic JavaScript/React and is learning how to work safely in a real codebase.

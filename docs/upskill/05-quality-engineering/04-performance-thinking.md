@@ -1,3 +1,5 @@
+> **Historical curriculum:** This file describes the earlier LocalOps implementation. Its source anchors and unimplemented-feature statements are preserved for comparison. Use the [current learning course](../../../astraupskill/README.md) for storage, CRUD workflows, tests and setup.
+
 # Performance Thinking
 
 Measure first. This app is small, so many optimizations would be premature. The goal is to learn where performance problems would appear as data grows.

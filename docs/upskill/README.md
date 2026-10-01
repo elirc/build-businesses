@@ -1,3 +1,5 @@
+> **Historical curriculum:** This file describes the earlier LocalOps implementation. Its source anchors and unimplemented-feature statements are preserved for comparison. Use the [current learning course](../../astraupskill/README.md) for storage, CRUD workflows, tests and setup.
+
 # LocalOps Ledger Upskill Curriculum
 
 This curriculum turns this repository into a training lab for a junior engineer moving toward mid-level and senior judgment. It teaches the current codebase as it exists today: a compact Next.js client app for tracking daily operations, money, inventory, assets, reminders, and reports for small real-world businesses.

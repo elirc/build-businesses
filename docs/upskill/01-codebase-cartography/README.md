@@ -1,3 +1,5 @@
+> **Historical curriculum:** This file describes the earlier LocalOps implementation. Its source anchors and unimplemented-feature statements are preserved for comparison. Use the [current learning course](../../../astraupskill/README.md) for storage, CRUD workflows, tests and setup.
+
 # Codebase Cartography
 
 This module teaches you how to orient yourself in this repository before changing code. A good engineer first asks: what kind of project is this, where are the boundaries, which files define contracts, and what is missing?
